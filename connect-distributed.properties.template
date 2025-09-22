@@ -1,0 +1,25 @@
+bootstrap.servers=${CONNECT_BOOTSTRAP_SERVERS}
+group.id=${CONNECT_GROUP_ID}
+
+listeners=${CONNECT_LISTENERS}
+rest.port=${CONNECT_REST_PORT}
+
+key.converter=${CONNECT_KEY_CONVERTER}
+value.converter=${CONNECT_VALUE_CONVERTER}
+internal.key.converter=${CONNECT_INTERNAL_KEY_CONVERTER}
+internal.value.converter=${CONNECT_INTERNAL_VALUE_CONVERTER}
+key.converter.schemas.enable=${CONNECT_KEY_CONVERTER_SCHEMAS_ENABLE}
+value.converter.schemas.enable=${CONNECT_VALUE_CONVERTER_SCHEMAS_ENABLE}
+
+# Internal topics for Kafka Connect
+config.storage.topic=${CONNECT_CONFIG_STORAGE_TOPIC}
+offset.storage.topic=${CONNECT_OFFSET_STORAGE_TOPIC}
+status.storage.topic=${CONNECT_STATUS_STORAGE_TOPIC}
+
+# Replication factors (adjust based on Kafka cluster size)
+config.storage.replication.factor=${CONNECT_CONFIG_STORAGE_REPLICATION_FACTOR}
+offset.storage.replication.factor=${CONNECT_OFFSET_STORAGE_REPLICATION_FACTOR}
+status.storage.replication.factor=${CONNECT_STATUS_STORAGE_REPLICATION_FACTOR}
+
+# Plugin path for Kafka Connect connectors
+plugin.path=${KAFKA_CONNECT_PLUGINS_DIR}

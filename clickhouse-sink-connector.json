@@ -1,0 +1,30 @@
+{
+  "name": "fund-transfer-sink",
+  "config": {
+    "connector.class": "com.clickhouse.kafka.connect.ClickHouseSinkConnector",
+    "tasks.max": "1",
+    "topics": "fund_transfer_txns",
+
+    "hostname": "clickhouse-server",
+    "port": "8123",
+    "clickhouse.server.url": "http://clickhouse-server:8123",
+    "ssl": "false",
+    "jdbcConnectionProperties": "",
+    "database": "default",
+    "clickhouse.table": "fund_transfer_data",
+    "topic2TableMap": "fund_transfer_txns=fund_transfer_data",
+    "username": "default",
+    "password": "",
+
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+    "exactlyOnce": "false",
+
+    "errors.tolerance": "all",
+    "errors.deadletterqueue.topic.name": "dlq-fund-transfer",
+    "errors.deadletterqueue.topic.replication.factor": "1",
+    "errors.deadletterqueue.context.headers.enable": "true",
+    "errors.log.enable": "true",
+    "errors.log.include.messages": "true"
+  }
+}
